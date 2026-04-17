@@ -1,0 +1,296 @@
+/* ═══════════════════════════════════════════════════════ */
+/* BASE                                                    */
+/* ═══════════════════════════════════════════════════════ */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+::selection {
+    background-color: #8ff2fb;
+    color: #002022;
+}
+
+/* ═══════════════════════════════════════════════════════ */
+/* NAVIGATION                                              */
+/* ═══════════════════════════════════════════════════════ */
+#navbar {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+#navbar.scrolled {
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.06);
+}
+
+.nav-link {
+    position: relative;
+    color: #3e494a;
+    font-weight: 500;
+    font-size: 0.925rem;
+    transition: color 0.3s ease;
+    padding-bottom: 4px;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #00666d;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #00666d;
+}
+
+.nav-link.active::after,
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.mobile-nav-link {
+    color: #3e494a;
+    font-weight: 600;
+    font-size: 1.05rem;
+    padding: 0.5rem 0;
+    transition: color 0.3s ease;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link.active {
+    color: #00666d;
+}
+
+/* Hamburger animation */
+.hamburger-line {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background-color: #1a1c1d;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+#menu-toggle.open .hamburger-line:nth-child(1) {
+    transform: translateY(5.5px) rotate(45deg);
+}
+
+#menu-toggle.open .hamburger-line:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+#menu-toggle.open .hamburger-line:nth-child(3) {
+    transform: translateY(-5.5px) rotate(-45deg);
+}
+
+/* ═══════════════════════════════════════════════════════ */
+/* SERVICE CARDS                                           */
+/* ═══════════════════════════════════════════════════════ */
+.service-card {
+    padding: 2rem;
+    background-color: #ffffff;
+    border-radius: 1.5rem;
+    transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border: 1px solid transparent;
+}
+
+.service-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 102, 109, 0.08);
+    border-color: rgba(0, 102, 109, 0.08);
+}
+
+.service-icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    background-color: #bbe8ec;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    color: #00666d;
+    transition: all 0.35s ease;
+}
+
+.service-card:hover .service-icon {
+    background-color: #00666d;
+    color: #ffffff;
+    transform: scale(1.1);
+}
+
+/* ═══════════════════════════════════════════════════════ */
+/* FAQ ACCORDION                                           */
+/* ═══════════════════════════════════════════════════════ */
+.faq-item {
+    background-color: #f3f3f4;
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.faq-item[open] {
+    background-color: #ffffff;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::marker {
+    content: "";
+}
+
+/* ═══════════════════════════════════════════════════════ */
+/* FOOTER                                                  */
+/* ═══════════════════════════════════════════════════════ */
+.footer-link {
+    color: #94a3b8;
+    font-size: 0.875rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.footer-link:hover {
+    color: #72d5de;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* ═══════════════════════════════════════════════════════ */
+/* SCROLL REVEAL ANIMATIONS                                */
+/* ═══════════════════════════════════════════════════════ */
+/* Only apply hidden state after JS signals it's ready */
+body.js-ready .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+body.js-ready .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-delay-100 { transition-delay: 0.1s; }
+.reveal-delay-200 { transition-delay: 0.2s; }
+.reveal-delay-300 { transition-delay: 0.3s; }
+.reveal-delay-400 { transition-delay: 0.4s; }
+
+/* ═══════════════════════════════════════════════════════ */
+/* MOBILE CTA BAR                                          */
+/* ═══════════════════════════════════════════════════════ */
+#mobile-cta.visible {
+    transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════════════════════ */
+/* GALLERY HOVER                                           */
+/* ═══════════════════════════════════════════════════════ */
+#gallery .grid > div {
+    cursor: pointer;
+}
+
+/* ═══════════════════════════════════════════════════════ */
+/* FORM STYLES                                             */
+/* ═══════════════════════════════════════════════════════ */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 102, 109, 0.15);
+}
+
+/* ═══════════════════════════════════════════════════════ */
+/* MATERIAL SYMBOLS                                        */
+/* ═══════════════════════════════════════════════════════ */
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+/* ═══════════════════════════════════════════════════════ */
+/* HMO BADGES                                              */
+/* ═══════════════════════════════════════════════════════ */
+.hmo-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background-color: #bbe8ec;
+    color: #004f54;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ═══════════════════════════════════════════════════════ */
+/* HMO TOGGLE                                              */
+/* ═══════════════════════════════════════════════════════ */
+#hmo-toggle.on {
+    background-color: #00666d;
+}
+
+#hmo-toggle.on #hmo-knob {
+    transform: translateX(20px);
+}
+
+#hmo-fields {
+    animation: fadeSlideDown 0.3s ease forwards;
+}
+
+@keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* File upload drag state */
+#hmo-upload-label.drag-over {
+    border-color: #00666d;
+    background-color: #f3f3f4;
+}
+
+/* ═══════════════════════════════════════════════════════ */
+/* RESPONSIVE FIXES                                        */
+/* ═══════════════════════════════════════════════════════ */
+@media (max-width: 640px) {
+    /* Prevent the floating quote from overflowing on very small screens */
+    #home .absolute.-bottom-6 {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        margin-top: 1rem;
+    }
+}
+
+/* Smooth scrollbar */
+@media (min-width: 768px) {
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #f3f3f4;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #bdc9ca;
+        border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #6e797a;
+    }
+}

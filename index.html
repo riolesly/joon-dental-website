@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Joon Dental Family Care | Your Smile Deserves Attention | Cebu City</title>
+    <meta name="description" content="Premium family dental care in the heart of Cebu City. Preventive care, children's dentistry, teeth whitening, emergency care & more. HMO accepted." />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Manrope:wght@200..800&display=swap" rel="stylesheet" />
+
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00666d",
+                        "primary-container": "#008189",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#f5feff",
+                        "secondary": "#3b6569",
+                        "secondary-container": "#bbe8ec",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#4a5e74",
+                        "tertiary-container": "#63768e",
+                        "surface": "#f9f9fa",
+                        "surface-dim": "#d9dadb",
+                        "surface-bright": "#f9f9fa",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f3f3f4",
+                        "surface-container": "#edeeef",
+                        "surface-container-high": "#e8e8e9",
+                        "surface-container-highest": "#e2e2e3",
+                        "on-surface": "#1a1c1d",
+                        "on-surface-variant": "#3e494a",
+                        "outline": "#6e797a",
+                        "outline-variant": "#bdc9ca",
+                        "primary-fixed": "#8ff2fb",
+                        "primary-fixed-dim": "#72d5de",
+                        "secondary-fixed": "#beeaef",
+                        "secondary-fixed-dim": "#a3ced2",
+                        "tertiary-fixed": "#d0e4ff",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#2f3132",
+                        "inverse-on-surface": "#f0f1f1",
+                        "inverse-primary": "#72d5de",
+                        "background": "#f9f9fa",
+                        "on-background": "#1a1c1d",
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "1.5rem",
+                        full: "9999px",
+                    },
+                    fontFamily: {
+                        headline: ["Newsreader", "serif"],
+                        body: ["Manrope", "sans-serif"],
+                        label: ["Manrope", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="font-body bg-surface text-on-surface antialiased">
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- NAVIGATION                                         -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#home" class="flex items-center gap-3 group">
+                <img src="photos/logo.jpg" alt="Joon Dental Logo" class="h-10 w-10 rounded-full shadow-sm" />
+                <span class="text-2xl font-bold tracking-tight font-headline text-teal-900">Joon Dental</span>
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden lg:flex gap-8 items-center">
+                <a href="#home" class="nav-link active" data-section="home">Home</a>
+                <a href="#about" class="nav-link" data-section="about">About</a>
+                <a href="#services" class="nav-link" data-section="services">Services</a>
+                <a href="#gallery" class="nav-link" data-section="gallery">Our Clinic</a>
+                <a href="#testimonials" class="nav-link" data-section="testimonials">Reviews</a>
+                <a href="#faq" class="nav-link" data-section="faq">FAQs</a>
+            </div>
+
+            <!-- CTA + Mobile Toggle -->
+            <div class="flex items-center gap-4">
+                <a href="#appointment" class="hidden sm:inline-flex bg-primary text-on-primary px-6 py-2.5 rounded-full font-semibold hover:bg-primary-container transition-all duration-300 shadow-md hover:shadow-lg active:scale-95">
+                    Book Now
+                </a>
+                <button id="menu-toggle" class="lg:hidden w-10 h-10 flex flex-col justify-center items-center gap-1.5" aria-label="Toggle menu">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="lg:hidden overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
+            <div class="px-6 pb-6 pt-2 flex flex-col gap-4">
+                <a href="#home" class="mobile-nav-link" data-section="home">Home</a>
+                <a href="#about" class="mobile-nav-link" data-section="about">About</a>
+                <a href="#services" class="mobile-nav-link" data-section="services">Services</a>
+                <a href="#gallery" class="mobile-nav-link" data-section="gallery">Our Clinic</a>
+                <a href="#testimonials" class="mobile-nav-link" data-section="testimonials">Reviews</a>
+                <a href="#faq" class="mobile-nav-link" data-section="faq">FAQs</a>
+                <a href="#appointment" class="bg-primary text-on-primary px-6 py-3 rounded-full font-semibold text-center hover:bg-primary-container transition-all">
+                    Book Appointment
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- HERO SECTION                                       -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <section id="home" class="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Text -->
+            <div class="lg:col-span-6 z-10 reveal">
+                <span class="text-primary font-bold tracking-widest text-sm uppercase mb-4 block">Cebu City's Family Dental Home</span>
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-headline text-on-surface leading-[1.1] mb-6">
+                    Your Smile Deserves <span class="text-primary italic">Attention</span>
+                </h1>
+                <p class="text-lg md:text-xl text-on-surface-variant mb-10 max-w-lg leading-relaxed">
+                    Personalized dental care for every member of your family. From your child's first visit to your brightest smile yet — we treat you like our own.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#appointment" class="bg-primary text-on-primary px-8 py-4 rounded-full text-lg font-bold hover:bg-primary-container transition-all duration-300 flex items-center gap-2 shadow-lg hover:shadow-xl active:scale-95">
+                        Book a Visit <span class="material-symbols-outlined">calendar_today</span>
+                    </a>
+                    <a href="https://www.facebook.com/joondentalfamilycare" target="_blank" rel="noopener" class="flex items-center gap-3 px-6 py-4 bg-surface-container-low rounded-xl hover:bg-surface-container transition-all duration-300 group">
+                        <span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">chat</span>
+                        <span class="font-semibold text-on-surface-variant">Message Us</span>
+                    </a>
+                </div>
+                <!-- Trust Badges -->
+                <div class="mt-10 flex flex-wrap gap-6 items-center">
+                    <div class="flex items-center gap-2">
+                        <div class="flex text-amber-400 text-lg">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <span class="text-sm font-bold text-on-surface-variant">4.5 / 5</span>
+                    </div>
+                    <div class="h-5 w-px bg-outline-variant"></div>
+                    <span class="text-sm font-semibold text-on-surface-variant">152 Google Reviews</span>
+                    <div class="h-5 w-px bg-outline-variant hidden sm:block"></div>
+                    <span class="text-sm font-semibold text-primary hidden sm:block">HMO Accepted</span>
+                </div>
+            </div>
+
+            <!-- Hero Image -->
+            <div class="lg:col-span-6 relative reveal reveal-delay-200">
+                <div class="relative rounded-xl overflow-hidden shadow-2xl aspect-[4/5] sm:aspect-[4/4] lg:aspect-square">
+                    <img src="photos/FB_IMG_1578392393651.webp" alt="Joon Dental Family Care Reception" class="w-full h-full object-cover" loading="eager" />
+                    <div class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent"></div>
+                </div>
+                <!-- Floating Quote Card -->
+                <div class="absolute -bottom-6 -left-4 md:-left-10 p-6 md:p-8 bg-white/90 backdrop-blur-md rounded-xl shadow-xl max-w-xs border border-white/20 reveal reveal-delay-400">
+                    <span class="material-symbols-outlined text-primary text-3xl mb-2">verified_user</span>
+                    <p class="text-on-surface font-headline text-lg italic leading-snug">"Clinic is so clean and comfortable. Experience is more than 5 stars."</p>
+                    <p class="text-sm text-on-surface-variant mt-2 font-semibold">— Raven A.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- ABOUT / OUR STORY                                  -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <section id="about" class="py-20 md:py-28 bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <!-- Images -->
+            <div class="order-2 lg:order-1 relative reveal">
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="photos/FB_IMG_1578392406199.webp" alt="Joon Dental Waiting Lounge" class="rounded-xl w-full h-64 object-cover mt-8 shadow-lg" loading="lazy" />
+                    <img src="photos/2022-03-30.webp" alt="Modern Dental Treatment Room" class="rounded-xl w-full h-64 object-cover shadow-lg" loading="lazy" />
+                </div>
+                <!-- Overlapping accent -->
+                <div class="absolute -bottom-4 -right-4 w-32 h-32 bg-primary-fixed/30 rounded-xl -z-10"></div>
+            </div>
+
+            <!-- Text -->
+            <div class="order-1 lg:order-2 reveal">
+                <span class="text-primary font-bold tracking-widest text-sm uppercase mb-4 block">Our Story</span>
+                <h2 class="text-4xl md:text-5xl font-headline text-on-surface mb-8 leading-tight">A Family Practice, For Your Family</h2>
+                <div class="space-y-5 text-on-surface-variant text-lg leading-relaxed">
+                    <p>
+                        Joon Dental Family Care was founded on the principle that everyone should have a dental home — a place where you're treated like family. The name "Joon" is a term of endearment, symbolizing our commitment to caring for our patients with deep affection and respect.
+                    </p>
+                    <p>
+                        From the youngest to the most senior member of your family, we provide a welcoming, comfortable environment where trust is built and anxiety is eased. Located at The Persimmon Plus in the heart of Cebu City, we're your convenient local partner for lifelong oral health.
+                    </p>
+                </div>
+                <div class="mt-10 flex gap-10">
+                    <div>
+                        <p class="text-4xl font-headline text-primary">152+</p>
+                        <p class="text-sm font-bold text-on-surface-variant uppercase tracking-wider mt-1">Google Reviews</p>
+                    </div>
+                    <div>
+                        <p class="text-4xl font-headline text-primary">8+</p>
+                        <p class="text-sm font-bold text-on-surface-variant uppercase tracking-wider mt-1">Years Serving Cebu</p>
+                    </div>
+                    <div>
+                        <p class="text-4xl font-headline text-primary">30+</p>
+                        <p class="text-sm font-bold text-on-surface-variant uppercase tracking-wider mt-1">HMO Providers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- SERVICES                                           -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <section id="services" class="py-20 md:py-28 bg-surface">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="text-primary font-bold tracking-widest text-sm uppercase mb-4 block">What We Offer</span>
+                <h2 class="text-4xl md:text-5xl font-headline text-on-surface mb-4">Comprehensive Dental Services</h2>
+                <p class="text-on-surface-variant max-w-2xl mx-auto text-lg">Tailored oral healthcare for every member of your family, utilizing modern equipment and gentle techniques.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1: Preventive Care -->
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <span class="material-symbols-outlined text-3xl">dentistry</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-on-surface mb-3">Preventive Care</h3>
+                    <p class="text-on-surface-variant leading-relaxed text-sm">Regular check-ups, cleanings, and fluoride treatments to maintain healthy smiles for all ages.</p>
+                </div>
+
+                <!-- Service 2: Children's Dentistry -->
+                <div class="service-card reveal reveal-delay-100">
+                    <div class="service-icon">
+                        <span class="material-symbols-outlined text-3xl">child_care</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-on-surface mb-3">Children's Dentistry</h3>
+                    <p class="text-on-surface-variant leading-relaxed text-sm">Gentle, fun visits with a kids' play area to build a positive foundation for lifelong oral health.</p>
+                </div>
+
+                <!-- Service 3: Fillings -->
+                <div class="service-card reveal reveal-delay-200">
+                    <div class="service-icon">
+                        <span class="material-symbols-outlined text-3xl">medical_services</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-on-surface mb-3">Fillings</h3>
+                    <p class="text-on-surface-variant leading-relaxed text-sm">Tooth-colored restorations that are both discreet and durable to repair and strengthen your teeth.</p>
+                </div>
+
+                <!-- Service 4: Root Canal -->
+                <div class="service-card reveal reveal-delay-300">
+                    <div class="service-icon">
+                        <span class="material-symbols-outlined text-3xl">biotech</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-on-surface mb-3">Root Canal</h3>
+                    <p class="text-on-surface-variant leading-relaxed text-sm">Comfortable procedures designed to relieve pain and save your natural tooth.</p>
+                </div>
+
+                <!-- Service 5: Crowns & Bridges -->
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <span class="material-symbols-outlined text-3xl">layers</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-on-surface mb-3">Crowns & Bridges</h3>
+                    <p class="text-on-surface-variant leading-relaxed text-sm">Custom-crafted solutions to restore, protect, and complete your smile with natural-looking results.</p>
+                </div>
+
+                <!-- Service 6: Teeth Whitening -->
+                <div class="service-card reveal reveal-delay-100">
+                    <div class="service-icon">
+                        <span class="material-symbols-outlined text-3xl">auto_awesome</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-on-surface mb-3">Teeth Whitening</h3>
+                    <p class="text-on-surface-variant leading-relaxed text-sm">Safe and effective professional treatments to brighten your smile and boost your confidence.</p>
+                </div>
+
+                <!-- Service 7: Dentures -->
+                <div class="service-card reveal reveal-delay-200">
+                    <div class="service-icon">
+                        <span class="material-symbols-outlined text-3xl">contacts_product</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-on-surface mb-3">Dentures</h3>
+                    <p class="text-on-surface-variant leading-relaxed text-sm">Full and partial dentures custom-fitted for a comfortable and natural-looking fit.</p>
+                </div>
+
+                <!-- Service 8: Emergency Care -->
+                <div class="service-card reveal reveal-delay-300">
+                    <div class="service-icon">
+                        <span class="material-symbols-outlined text-3xl">emergency</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-on-surface mb-3">Emergency Care</h3>
+                    <p class="text-on-surface-variant leading-relaxed text-sm">Prompt and caring attention for dental pain, injuries, and urgent cases when you need it most.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- WHY CHOOSE US                                      -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <section class="py-20 md:py-28 bg-surface-container-high overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+            <div class="lg:col-span-5 reveal">
+                <span class="text-primary font-bold tracking-widest text-sm uppercase mb-4 block">Why Joon Dental</span>
+                <h2 class="text-4xl md:text-5xl font-headline text-on-surface mb-10 leading-tight">Why Our Patients Trust Us</h2>
+                <div class="space-y-8">
+                    <div class="flex gap-5">
+                        <div class="flex-shrink-0 w-12 h-12 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center">
+                            <span class="material-symbols-outlined">location_on</span>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold mb-1">Convenient Location</h4>
+                            <p class="text-on-surface-variant">Located at The Persimmon Plus on M.J. Cuenco Ave, easily accessible from anywhere in Cebu City.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-5">
+                        <div class="flex-shrink-0 w-12 h-12 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center">
+                            <span class="material-symbols-outlined">family_restroom</span>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold mb-1">Family-Friendly Environment</h4>
+                            <p class="text-on-surface-variant">A dedicated kids' corner with toys and teddy bears ensures children feel at ease during every visit.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-5">
+                        <div class="flex-shrink-0 w-12 h-12 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center">
+                            <span class="material-symbols-outlined">group</span>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold mb-1">Accommodating Staff</h4>
+                            <p class="text-on-surface-variant">Our friendly, professional team is trained to make you feel completely comfortable and well-informed.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-5">
+                        <div class="flex-shrink-0 w-12 h-12 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center">
+                            <span class="material-symbols-outlined">payments</span>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold mb-1">30+ HMO Providers Accepted</h4>
+                            <p class="text-on-surface-variant">We partner with Maxicare, Intellicare, MediCard, PhilCare, Cocolife, and 28 more providers. Bring your valid ID and insurance card.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:col-span-7 relative reveal reveal-delay-200">
+                <div class="relative rounded-xl overflow-hidden shadow-2xl">
+                    <img src="photos/2022-03-30.webp" alt="Modern Dental Equipment at Joon Dental" class="w-full h-[450px] md:h-[500px] object-cover" loading="lazy" />
+                    <div class="absolute top-8 right-8 bg-white/90 backdrop-blur-md p-6 rounded-xl border border-white/20 max-w-[240px] shadow-lg">
+                        <h4 class="text-primary font-bold mb-2">Modern Equipment</h4>
+                        <p class="text-sm text-on-surface-variant italic">"High-tech equipment that made everything quick and painless."</p>
+                        <p class="text-xs text-on-surface-variant mt-2 font-semibold">— Julieta D.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- CLINIC GALLERY                                     -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <section id="gallery" class="py-20 md:py-28 bg-surface">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="text-primary font-bold tracking-widest text-sm uppercase mb-4 block">Take a Look</span>
+                <h2 class="text-4xl md:text-5xl font-headline text-on-surface mb-4">Inside Our Clinic</h2>
+                <p class="text-on-surface-variant max-w-2xl mx-auto text-lg">A warm, clean, and welcoming space designed for comfort — from our reception to our kids' corner.</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+                <!-- Large: Reception -->
+                <div class="col-span-2 row-span-2 rounded-xl overflow-hidden group reveal">
+                    <div class="relative w-full h-full min-h-[300px] md:min-h-[420px]">
+                        <img src="photos/FB_IMG_1578392393651.webp" alt="Joon Dental Reception" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        <p class="absolute bottom-4 left-4 text-white font-semibold text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500">Reception Area</p>
+                    </div>
+                </div>
+
+                <!-- Waiting Area -->
+                <div class="rounded-xl overflow-hidden group reveal reveal-delay-100">
+                    <div class="relative w-full h-full min-h-[150px] md:min-h-[200px]">
+                        <img src="photos/2022-03-30 (1).webp" alt="Comfortable Waiting Area" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        <p class="absolute bottom-4 left-4 text-white font-semibold text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500">Waiting Area</p>
+                    </div>
+                </div>
+
+                <!-- Kids Corner -->
+                <div class="rounded-xl overflow-hidden group reveal reveal-delay-200">
+                    <div class="relative w-full h-full min-h-[150px] md:min-h-[200px]">
+                        <img src="photos/unnamed (1).webp" alt="Kids Corner with Toys and Books" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        <p class="absolute bottom-4 left-4 text-white font-semibold text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500">Kids' Corner</p>
+                    </div>
+                </div>
+
+                <!-- Treatment Room -->
+                <div class="rounded-xl overflow-hidden group reveal">
+                    <div class="relative w-full h-full min-h-[150px] md:min-h-[200px]">
+                        <img src="photos/FB_IMG_1578392426872.webp" alt="Dental Treatment Room" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        <p class="absolute bottom-4 left-4 text-white font-semibold text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500">Treatment Room</p>
+                    </div>
+                </div>
+
+                <!-- Child Patient -->
+                <div class="rounded-xl overflow-hidden group reveal reveal-delay-100">
+                    <div class="relative w-full h-full min-h-[150px] md:min-h-[200px]">
+                        <img src="photos/unnamed.webp" alt="Child-Friendly Dental Care" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        <p class="absolute bottom-4 left-4 text-white font-semibold text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500">Kid-Friendly Care</p>
+                    </div>
+                </div>
+
+                <!-- Waiting Lounge -->
+                <div class="rounded-xl overflow-hidden group reveal reveal-delay-200">
+                    <div class="relative w-full h-full min-h-[150px] md:min-h-[200px]">
+                        <img src="photos/FB_IMG_1578392406199.webp" alt="Comfortable Lounge Area" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        <p class="absolute bottom-4 left-4 text-white font-semibold text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500">Patient Lounge</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- TESTIMONIALS                                       -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <section id="testimonials" class="py-20 md:py-28 bg-primary text-on-primary relative overflow-hidden">
+        <!-- Decorative quote -->
+        <div class="absolute top-0 right-0 opacity-[0.07] font-headline text-[20rem] leading-none select-none pointer-events-none">"</div>
+        <div class="absolute bottom-0 left-0 opacity-[0.05] font-headline text-[16rem] leading-none select-none pointer-events-none rotate-180">"</div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <span class="font-bold tracking-widest text-sm uppercase mb-4 block text-primary-fixed">What Patients Say</span>
+                <h2 class="text-4xl md:text-5xl font-headline">Real Stories, Real Smiles</h2>
+                <p class="mt-4 opacity-80 text-lg max-w-xl mx-auto">Don't just take our word for it. Here's what our patients have to say about their experience.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
+                <!-- Review 1 -->
+                <div class="space-y-6 reveal">
+                    <div class="text-6xl font-headline opacity-20 leading-none">"</div>
+                    <p class="text-lg md:text-xl italic leading-relaxed">"I had an absolutely fantastic experience. From the moment I walked in, the staff was warm, welcoming and calming, which helped ease my nerves right away."</p>
+                    <div class="pt-6 border-t border-white/20">
+                        <p class="font-bold">Allenbruce C.</p>
+                        <div class="flex items-center gap-2 mt-1">
+                            <div class="flex text-amber-300 text-sm">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                            <span class="text-sm opacity-70">Google Review</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="space-y-6 reveal reveal-delay-200">
+                    <div class="text-6xl font-headline opacity-20 leading-none">"</div>
+                    <p class="text-lg md:text-xl italic leading-relaxed">"The staff were very accommodating, professional, and friendly. The clinic itself was clean, organized, and well-maintained. I felt well taken care of."</p>
+                    <div class="pt-6 border-t border-white/20">
+                        <p class="font-bold">Jozelle B.</p>
+                        <div class="flex items-center gap-2 mt-1">
+                            <div class="flex text-amber-300 text-sm">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                            <span class="text-sm opacity-70">Google Review</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="space-y-6 reveal reveal-delay-400">
+                    <div class="text-6xl font-headline opacity-20 leading-none">"</div>
+                    <p class="text-lg md:text-xl italic leading-relaxed">"The dentist showed me photos of my teeth on a big monitor, explained my options thoroughly. Took care of me professionally and with zero pain."</p>
+                    <div class="pt-6 border-t border-white/20">
+                        <p class="font-bold">Texy H.</p>
+                        <div class="flex items-center gap-2 mt-1">
+                            <div class="flex text-amber-300 text-sm">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                            <span class="text-sm opacity-70">Google Review</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- More Reviews Row -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 mt-12">
+                <!-- Review 4 -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-8 reveal">
+                    <p class="text-lg italic leading-relaxed mb-4">"I really appreciate this dental clinic for being so accommodating. The staff were friendly, the dentist explained everything well, and I even received discounts!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-primary-fixed/20 flex items-center justify-center font-bold text-sm">HB</div>
+                        <div>
+                            <p class="font-bold text-sm">Hannah B.</p>
+                            <div class="flex text-amber-300 text-xs">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 5 -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-8 reveal reveal-delay-200">
+                    <p class="text-lg italic leading-relaxed mb-4">"Been coming here since 2022. Reliable service and hospitable staff. Kids were not scared to go to the dentist thanks to the friendly doctors."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-primary-fixed/20 flex items-center justify-center font-bold text-sm">IS</div>
+                        <div>
+                            <p class="font-bold text-sm">Isaac S.</p>
+                            <div class="flex text-amber-300 text-xs">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- FAQ SECTION                                        -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <section id="faq" class="py-20 md:py-28 bg-surface">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-14 reveal">
+                <span class="text-primary font-bold tracking-widest text-sm uppercase mb-4 block">Got Questions?</span>
+                <h2 class="text-4xl md:text-5xl font-headline text-on-surface mb-4">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="space-y-4">
+                <details class="faq-item group reveal" open>
+                    <summary class="flex justify-between items-center font-bold text-lg cursor-pointer list-none select-none">
+                        What HMO insurance do you accept?
+                        <span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180 text-primary">expand_more</span>
+                    </summary>
+                    <p class="mt-4 text-on-surface-variant leading-relaxed">We accept <strong>30+ HMO providers</strong> including Intellicare, Maxicare, MediCard, PhilCare, Cocolife, AVEGA, Generali, HMI, Flexicare, ValuCare, WellCare, InLife, Insular Health Care, AsianLife, eTiQa, Fortune Care, PhilCare, Kaiser International, and more. Please bring your valid HMO card and a government-issued ID. Coverage details vary by plan — check with your HR or provider beforehand.</p>
+                </details>
+
+                <details class="faq-item group reveal reveal-delay-100">
+                    <summary class="flex justify-between items-center font-bold text-lg cursor-pointer list-none select-none">
+                        What are your clinic hours?
+                        <span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180 text-primary">expand_more</span>
+                    </summary>
+                    <p class="mt-4 text-on-surface-variant leading-relaxed">We are open <strong>Monday through Saturday, starting at 8:30 AM</strong>. We recommend booking an appointment ahead of time to minimize wait times.</p>
+                </details>
+
+                <details class="faq-item group reveal reveal-delay-200">
+                    <summary class="flex justify-between items-center font-bold text-lg cursor-pointer list-none select-none">
+                        Do you accommodate walk-ins?
+                        <span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180 text-primary">expand_more</span>
+                    </summary>
+                    <p class="mt-4 text-on-surface-variant leading-relaxed">While we prefer scheduled appointments to ensure minimal waiting time, we do our best to accommodate walk-ins and emergency cases depending on doctor availability.</p>
+                </details>
+
+                <details class="faq-item group reveal reveal-delay-300">
+                    <summary class="flex justify-between items-center font-bold text-lg cursor-pointer list-none select-none">
+                        Is the clinic kid-friendly?
+                        <span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180 text-primary">expand_more</span>
+                    </summary>
+                    <p class="mt-4 text-on-surface-variant leading-relaxed">Absolutely! We have a dedicated <strong>children's play area</strong> with toys, books, and stuffed animals to keep little ones comfortable and entertained. Our doctors are experienced in gentle pediatric care and making kids feel at ease.</p>
+                </details>
+
+                <details class="faq-item group reveal reveal-delay-400">
+                    <summary class="flex justify-between items-center font-bold text-lg cursor-pointer list-none select-none">
+                        How do I book an appointment?
+                        <span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180 text-primary">expand_more</span>
+                    </summary>
+                    <p class="mt-4 text-on-surface-variant leading-relaxed">You can book through our <a href="https://www.facebook.com/joondentalfamilycare" target="_blank" rel="noopener" class="text-primary font-semibold hover:underline">Facebook page</a>, call or text us at <strong>0998-981-5089</strong> or <strong>0939-465-1946</strong>, or email <strong>joondental@yahoo.com</strong>. You can also use the form below to request a visit.</p>
+                </details>
+
+                <details class="faq-item group reveal reveal-delay-400">
+                    <summary class="flex justify-between items-center font-bold text-lg cursor-pointer list-none select-none">
+                        How long does a typical cleaning take?
+                        <span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180 text-primary">expand_more</span>
+                    </summary>
+                    <p class="mt-4 text-on-surface-variant leading-relaxed">A standard dental cleaning typically takes <strong>15 to 30 minutes</strong> depending on the case. One of our patients noted their entire prophylaxis and filling was done in just 15 minutes! More complex procedures will vary, and we'll provide an estimate during consultation.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- APPOINTMENT / CONTACT                              -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <section id="appointment" class="py-20 md:py-28 bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="text-primary font-bold tracking-widest text-sm uppercase mb-4 block">Get Started</span>
+                <h2 class="text-4xl md:text-5xl font-headline text-on-surface mb-4">Ready for Your Best Smile?</h2>
+                <p class="text-on-surface-variant max-w-xl mx-auto text-lg">Getting in touch is easy. Request a visit below or reach out directly.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                <!-- Form -->
+                <div class="lg:col-span-7 bg-surface-container-lowest p-8 md:p-10 rounded-xl shadow-xl reveal">
+                    <h3 class="text-2xl font-headline mb-8 text-on-surface">Request Your Visit</h3>
+                    <form class="space-y-6" id="appointment-form">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-bold text-on-surface-variant mb-2">Full Name</label>
+                                <input type="text" placeholder="Juan Dela Cruz" class="w-full bg-surface-container-high rounded-xl focus:ring-2 focus:ring-primary/30 py-3 px-4 border-none transition-all" required />
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-on-surface-variant mb-2">Phone Number</label>
+                                <input type="tel" placeholder="09XX-XXX-XXXX" class="w-full bg-surface-container-high rounded-xl focus:ring-2 focus:ring-primary/30 py-3 px-4 border-none transition-all" required />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-on-surface-variant mb-2">Email (optional)</label>
+                            <input type="email" placeholder="you@email.com" class="w-full bg-surface-container-high rounded-xl focus:ring-2 focus:ring-primary/30 py-3 px-4 border-none transition-all" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-on-surface-variant mb-2">Preferred Service</label>
+                            <select class="w-full bg-surface-container-high rounded-xl focus:ring-2 focus:ring-primary/30 py-3 px-4 border-none transition-all">
+                                <option>General Consultation</option>
+                                <option>Dental Cleaning</option>
+                                <option>Teeth Whitening</option>
+                                <option>Filling / Restoration</option>
+                                <option>Root Canal Treatment</option>
+                                <option>Crowns & Bridges</option>
+                                <option>Dentures</option>
+                                <option>Children's Dentistry</option>
+                                <option>Emergency Care</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-bold text-on-surface-variant mb-2">Preferred Date</label>
+                                <input type="date" class="w-full bg-surface-container-high rounded-xl focus:ring-2 focus:ring-primary/30 py-3 px-4 border-none transition-all" />
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-on-surface-variant mb-2">Preferred Time</label>
+                                <select class="w-full bg-surface-container-high rounded-xl focus:ring-2 focus:ring-primary/30 py-3 px-4 border-none transition-all">
+                                    <option>Morning (8:30 AM - 12:00 PM)</option>
+                                    <option>Afternoon (1:00 PM - 5:00 PM)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-on-surface-variant mb-2">Additional Notes</label>
+                            <textarea rows="3" placeholder="Tell us about your dental concern..." class="w-full bg-surface-container-high rounded-xl focus:ring-2 focus:ring-primary/30 py-3 px-4 border-none transition-all resize-none"></textarea>
+                        </div>
+
+                        <!-- ── HMO Section ── -->
+                        <div class="bg-secondary-container/30 rounded-xl p-5 space-y-5">
+                            <p class="font-bold text-on-surface">Insurance / HMO Coverage</p>
+
+                            <!-- Has HMO toggle -->
+                            <div class="flex items-center gap-3">
+                                <button type="button" id="hmo-toggle"
+                                    class="relative w-11 h-6 rounded-full bg-surface-container-highest transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary/30"
+                                    role="switch" aria-checked="false">
+                                    <span id="hmo-knob" class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform duration-300"></span>
+                                </button>
+                                <label class="text-sm font-semibold text-on-surface cursor-pointer" onclick="document.getElementById('hmo-toggle').click()">
+                                    I have an HMO / Health Insurance Card
+                                </label>
+                                <input type="hidden" id="hmo-has-insurance" name="hasHmo" value="no" />
+                            </div>
+
+                            <!-- HMO fields (hidden by default) -->
+                            <div id="hmo-fields" class="hidden space-y-4">
+                                <div>
+                                    <label class="block text-sm font-bold text-on-surface-variant mb-2">HMO Provider</label>
+                                    <select id="hmo-provider" name="hmoProvider" class="w-full bg-surface-container-lowest rounded-xl focus:ring-2 focus:ring-primary/30 py-3 px-4 border-none transition-all">
+                                        <option value="">— Select your HMO provider —</option>
+                                        <optgroup label="Major Providers">
+                                            <option>Intellicare</option>
+                                            <option>Maxicare</option>
+                                            <option>Maxicare Dental Hub</option>
+                                            <option>MediCard</option>
+                                            <option>PhilCare</option>
+                                            <option>Cocolife Healthcare</option>
+                                        </optgroup>
+                                        <optgroup label="Other Accredited Providers">
+                                            <option>AVEGA</option>
+                                            <option>AsianLife &amp; General Assurance Corporation</option>
+                                            <option>Dental Network Company (DNC)</option>
+                                            <option>Elite Group Dental Network</option>
+                                            <option>eTiQa</option>
+                                            <option>Filipino Doctors Preventive Healthcare Mgt., Inc.</option>
+                                            <option>Flexicare</option>
+                                            <option>Fortune Care</option>
+                                            <option>Generali</option>
+                                            <option>Health Partners Dental Access, Inc.</option>
+                                            <option>Health Plan Philippines, Inc.</option>
+                                            <option>HMI (Health Maintenance, Inc.)</option>
+                                            <option>Ibero Asistencia</option>
+                                            <option>InLife / Insular Life</option>
+                                            <option>Insular Health Care</option>
+                                            <option>Kaiser International Healthgroup, Inc.</option>
+                                            <option>Lacson &amp; Lacson Insurance Brokers, Inc.</option>
+                                            <option>Life &amp; Health Cooperative Philippines</option>
+                                            <option>MEDOCare Health Systems, Inc.</option>
+                                            <option>1 Coop Health</option>
+                                            <option>Pacifico Assistance</option>
+                                            <option>Philippine British Assurance Company, Inc.</option>
+                                            <option>Philippine Prudential</option>
+                                            <option>Reliant Health Med Alliance</option>
+                                            <option>Stotsenberg Healthcare Systems Inc.</option>
+                                            <option>ValuCare Healthcare</option>
+                                            <option>WellCare Health Maintenance</option>
+                                        </optgroup>
+                                        <option value="other">Other (specify in notes)</option>
+                                    </select>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-bold text-on-surface-variant mb-2">Company / Employer</label>
+                                        <input type="text" name="hmoCompany" placeholder="e.g. ABC Corporation" class="w-full bg-surface-container-lowest rounded-xl focus:ring-2 focus:ring-primary/30 py-3 px-4 border-none transition-all" />
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-bold text-on-surface-variant mb-2">Member ID / Card No.</label>
+                                        <input type="text" name="hmoMemberId" placeholder="e.g. HMO-123456789" class="w-full bg-surface-container-lowest rounded-xl focus:ring-2 focus:ring-primary/30 py-3 px-4 border-none transition-all" />
+                                    </div>
+                                </div>
+                                <!-- Photo upload -->
+                                <div>
+                                    <label class="block text-sm font-bold text-on-surface-variant mb-2">Attach HMO Card Photo <span class="text-outline font-normal">(optional but speeds up verification)</span></label>
+                                    <label id="hmo-upload-label" class="flex flex-col items-center justify-center gap-2 w-full h-28 bg-surface-container-lowest rounded-xl border-2 border-dashed border-outline-variant hover:border-primary/50 cursor-pointer transition-all group">
+                                        <span class="material-symbols-outlined text-3xl text-outline group-hover:text-primary transition-colors">upload_file</span>
+                                        <span id="hmo-upload-text" class="text-sm text-outline group-hover:text-primary transition-colors">Click or drag to upload card photo (JPG, PNG, PDF)</span>
+                                        <input type="file" name="hmoCardPhoto" id="hmo-card-photo" accept="image/*,.pdf" class="hidden" />
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- ── End HMO Section ── -->
+
+                        <button type="submit" class="w-full bg-primary text-on-primary py-4 rounded-full font-bold text-lg hover:bg-primary-container transition-all duration-300 shadow-lg hover:shadow-xl active:scale-[0.98]">
+                            Request Appointment
+                        </button>
+                        <p class="text-xs text-on-surface-variant text-center">We'll confirm your appointment via phone or message within 24 hours.</p>
+                    </form>
+                </div>
+
+                <!-- Contact Info + Map -->
+                <div class="lg:col-span-5 space-y-8 reveal reveal-delay-200">
+                    <div>
+                        <h3 class="text-2xl font-headline mb-6 text-on-surface">Visit Our Clinic</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <span class="material-symbols-outlined text-primary text-2xl mt-0.5">location_on</span>
+                                <div>
+                                    <p class="font-bold">Address</p>
+                                    <p class="text-on-surface-variant">The Persimmon Plus Bldg 3,<br/>M. J. Cuenco Ave, Cebu City, 6000</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <span class="material-symbols-outlined text-primary text-2xl mt-0.5">call</span>
+                                <div>
+                                    <p class="font-bold">Phone / Mobile</p>
+                                    <p class="text-on-surface-variant">0998-981-5089 / 0939-465-1946</p>
+                                    <p class="text-on-surface-variant text-sm">(032) 273-6452</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <span class="material-symbols-outlined text-primary text-2xl mt-0.5">mail</span>
+                                <div>
+                                    <p class="font-bold">Email</p>
+                                    <p class="text-on-surface-variant">joondental@yahoo.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <span class="material-symbols-outlined text-primary text-2xl mt-0.5">schedule</span>
+                                <div>
+                                    <p class="font-bold">Clinic Hours</p>
+                                    <p class="text-on-surface-variant">Mon - Sat: 8:30 AM onwards</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <span class="material-symbols-outlined text-primary text-2xl mt-0.5">chat</span>
+                                <div>
+                                    <p class="font-bold">Facebook</p>
+                                    <a href="https://www.facebook.com/joondentalfamilycare" target="_blank" rel="noopener" class="text-primary font-semibold hover:underline underline-offset-4">@joondentalfamilycare</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map -->
+                    <div class="rounded-xl overflow-hidden h-64 shadow-lg">
+                        <iframe
+                            src="https://maps.google.com/maps?q=Joon+Dental+Family+Care,+The+Persimmon+Plus,+MJ+Cuenco+Ave,+Cebu+City,+Philippines&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                            width="100%"
+                            height="100%"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Joon Dental Family Care Location">
+                        </iframe>
+                    </div>
+
+                    <!-- HMO badges -->
+                    <div class="bg-surface-container-lowest rounded-xl p-6 shadow-md">
+                        <p class="text-sm font-bold text-on-surface-variant uppercase tracking-wider mb-4">30+ Accredited HMO Providers</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="hmo-badge">Intellicare</span>
+                            <span class="hmo-badge">Maxicare</span>
+                            <span class="hmo-badge">MediCard</span>
+                            <span class="hmo-badge">PhilCare</span>
+                            <span class="hmo-badge">Cocolife</span>
+                            <span class="hmo-badge">AVEGA</span>
+                            <span class="hmo-badge">Generali</span>
+                            <span class="hmo-badge">HMI</span>
+                            <span class="hmo-badge">Flexicare</span>
+                            <span class="hmo-badge">ValuCare</span>
+                            <span class="hmo-badge">WellCare</span>
+                            <span class="hmo-badge">InLife</span>
+                            <span class="hmo-badge">Fortune Care</span>
+                            <span class="hmo-badge">Kaiser</span>
+                            <span class="hmo-badge">eTiQa</span>
+                            <span class="hmo-badge">AsianLife</span>
+                            <span class="hmo-badge">Insular Health Care</span>
+                            <span class="hmo-badge">PhilCare</span>
+                            <span class="hmo-badge">DNC</span>
+                            <span class="hmo-badge">+ 14 more</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- FOOTER                                             -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <footer class="bg-inverse-surface text-inverse-on-surface">
+        <div class="max-w-7xl mx-auto px-6 md:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                <!-- Brand -->
+                <div class="md:col-span-1">
+                    <div class="flex items-center gap-3 mb-5">
+                        <img src="photos/logo.jpg" alt="Joon Dental Logo" class="h-9 w-9 rounded-full" />
+                        <span class="text-xl font-headline font-bold text-white">Joon Dental</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">Your smile deserves attention. Premium family dental care in the heart of Cebu City.</p>
+                    <div class="mt-5 flex items-center gap-2">
+                        <div class="flex text-amber-400 text-sm">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <span class="text-slate-400 text-xs">4.5 on Google (152 reviews)</span>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold mb-5 text-sm tracking-widest uppercase">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="footer-link">Home</a></li>
+                        <li><a href="#about" class="footer-link">About Us</a></li>
+                        <li><a href="#services" class="footer-link">Services</a></li>
+                        <li><a href="#gallery" class="footer-link">Our Clinic</a></li>
+                        <li><a href="#testimonials" class="footer-link">Patient Reviews</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="text-white font-bold mb-5 text-sm tracking-widest uppercase">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#services" class="footer-link">Preventive Care</a></li>
+                        <li><a href="#services" class="footer-link">Children's Dentistry</a></li>
+                        <li><a href="#services" class="footer-link">Teeth Whitening</a></li>
+                        <li><a href="#services" class="footer-link">Emergency Care</a></li>
+                        <li><a href="#appointment" class="footer-link">Book Appointment</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-white font-bold mb-5 text-sm tracking-widest uppercase">Contact Us</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-2 text-slate-400">
+                            <span class="material-symbols-outlined text-base mt-0.5 text-inverse-primary">location_on</span>
+                            The Persimmon Plus Bldg 3,<br/>M.J. Cuenco Ave, Cebu City
+                        </li>
+                        <li class="flex items-center gap-2 text-slate-400">
+                            <span class="material-symbols-outlined text-base text-inverse-primary">call</span>
+                            0998-981-5089
+                        </li>
+                        <li class="flex items-center gap-2 text-slate-400">
+                            <span class="material-symbols-outlined text-base text-inverse-primary">mail</span>
+                            joondental@yahoo.com
+                        </li>
+                    </ul>
+                    <div class="mt-5 flex gap-3">
+                        <a href="https://www.facebook.com/joondentalfamilycare" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-primary hover:text-on-primary transition-all duration-300" aria-label="Facebook">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a href="mailto:joondental@yahoo.com" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-primary hover:text-on-primary transition-all duration-300" aria-label="Email">
+                            <span class="material-symbols-outlined text-xl">mail</span>
+                        </a>
+                        <a href="tel:09989815089" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-primary hover:text-on-primary transition-all duration-300" aria-label="Call">
+                            <span class="material-symbols-outlined text-xl">call</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom bar -->
+        <div class="border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-6 md:px-8 py-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-500 text-sm">&copy; 2025 Joon Dental Family Care. All rights reserved.</p>
+                <div class="flex gap-6 text-sm">
+                    <span class="text-inverse-primary font-semibold">Cebu City, Philippines</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- FLOATING MOBILE CTA                                -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <div id="mobile-cta" class="fixed bottom-0 left-0 right-0 z-40 sm:hidden bg-white/90 backdrop-blur-md border-t border-outline-variant/20 p-3 flex gap-3 translate-y-full transition-transform duration-500">
+        <a href="tel:09989815089" class="flex-1 flex items-center justify-center gap-2 bg-surface-container-high text-on-surface py-3 rounded-full font-semibold text-sm">
+            <span class="material-symbols-outlined text-lg">call</span> Call
+        </a>
+        <a href="#appointment" class="flex-1 flex items-center justify-center gap-2 bg-primary text-on-primary py-3 rounded-full font-semibold text-sm">
+            <span class="material-symbols-outlined text-lg">calendar_today</span> Book Now
+        </a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
